@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.size = 72, this.showText = true});
@@ -17,28 +17,29 @@ class AppLogo extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF4FC3F7), Color(0xFF0288D1)],
+              colors: [Color(0xFF38BDF8), Color(0xFF0A66C2)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(size * 0.28),
+            borderRadius: BorderRadius.circular(size * 0.3),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x334FC3F7),
-                blurRadius: 16,
-                offset: Offset(0, 8),
+                color: Color(0x330A66C2),
+                blurRadius: 18,
+                offset: Offset(0, 10),
               ),
             ],
           ),
-          child: Icon(Icons.electric_bike, color: Colors.white, size: size * 0.52),
+          child: Icon(Icons.electric_bike_rounded, color: Colors.white, size: size * 0.52),
         ),
         if (showText) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           Text(
             'E-Ride Assist',
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w800,
-              color: const Color(0xFF0D47A1),
+              color: const Color(0xFF0D3C66),
+              letterSpacing: -0.2,
             ),
           ),
           const SizedBox(height: 4),
@@ -46,7 +47,7 @@ class AppLogo extends StatelessWidget {
             'Ride Smart • Charge Easy • Travel Green',
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall?.copyWith(
-              color: const Color(0xFF4F7A99),
+              color: const Color(0xFF56748A),
               fontWeight: FontWeight.w500,
             ),
           ),

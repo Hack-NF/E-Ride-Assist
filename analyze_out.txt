@@ -1,0 +1,32 @@
+Analyzing e_ride_assist...                                      
+
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\screens\admin\manage_stations_screen.dart:24:272 - unnecessary_underscores
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\screens\admin\manage_stations_screen.dart:129:43 - deprecated_member_use
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\screens\admin\review_reports_screen.dart:22:259 - unnecessary_underscores
+   info - Unnecessary braces in a string interpolation. Try removing the braces - lib\screens\booking\range_estimator_screen.dart:59:53 - unnecessary_brace_in_string_interps
+  error - The named parameter 'brand' is required, but there's no corresponding argument. Try adding the required argument - lib\screens\garage\garage_screen.dart:16:11 - missing_required_argument
+  error - The named parameter 'brand' is required, but there's no corresponding argument. Try adding the required argument - lib\screens\garage\garage_screen.dart:24:11 - missing_required_argument
+  error - The named parameter 'brand' is required, but there's no corresponding argument. Try adding the required argument - lib\screens\garage\garage_screen.dart:32:11 - missing_required_argument
+  error - The method 'toLowerCase' can't be unconditionally invoked because the receiver can be 'null'. Try making the call conditional (using '?.') or adding a null check to the target ('!') - lib\screens\garage\garage_screen.dart:50:28 - unchecked_use_of_nullable_value
+  error - The argument type 'String?' can't be assigned to the parameter type 'String'.  - lib\screens\garage\garage_screen.dart:177:21 - argument_type_not_assignable
+  error - The property 'icon' can't be unconditionally accessed because the receiver can be 'null'. Try making the access conditional (using '?.') or adding a null check to the target ('!') - lib\screens\garage\garage_screen.dart:186:45 - unchecked_use_of_nullable_value
+  error - The property 'label' can't be unconditionally accessed because the receiver can be 'null'. Try making the access conditional (using '?.') or adding a null check to the target ('!') - lib\screens\garage\garage_screen.dart:186:90 - unchecked_use_of_nullable_value
+  error - The property 'color' can't be unconditionally accessed because the receiver can be 'null'. Try making the access conditional (using '?.') or adding a null check to the target ('!') - lib\screens\garage\garage_screen.dart:281:63 - unchecked_use_of_nullable_value
+  error - The property 'icon' can't be unconditionally accessed because the receiver can be 'null'. Try making the access conditional (using '?.') or adding a null check to the target ('!') - lib\screens\garage\garage_screen.dart:281:97 - unchecked_use_of_nullable_value
+  error - The argument type 'String?' can't be assigned to the parameter type 'String'.  - lib\screens\garage\garage_screen.dart:282:21 - argument_type_not_assignable
+  error - The argument type 'VehicleStatus?' can't be assigned to the parameter type 'VehicleStatus'.  - lib\screens\garage\garage_screen.dart:295:36 - argument_type_not_assignable
+  error - The named parameter 'brand' is required, but there's no corresponding argument. Try adding the required argument - lib\screens\garage\garage_screen.dart:435:40 - missing_required_argument
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\screens\history\history_screen.dart:44:220 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\screens\history\history_screen.dart:61:113 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\screens\home\main_shell.dart:277:41 - unnecessary_underscores
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\screens\notifications\notifications_screen.dart:29:116 - unnecessary_underscores
+warning - Unused import: '../../models/app_state.dart'. Try removing the import directive - lib\screens\settings\settings_screen.dart:2:8 - unused_import
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\screens\stations\report_station_screen.dart:48:43 - deprecated_member_use
+  error - The constructor being called isn't a const constructor. Try removing 'const' from the constructor invocation - lib\screens\stations\route_directions_screen.dart:20:84 - const_with_non_const
+   info - Unnecessary use of multiple underscores. Try using '_' - lib\screens\stations\stations_screen.dart:109:180 - unnecessary_underscores
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\screens\stations\stations_screen.dart:175:39 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\screens\stations\stations_screen.dart:177:39 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\screens\stations\stations_screen.dart:179:39 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\screens\vehicle\edit_vehicle_screen.dart:77:15 - deprecated_member_use
+
+28 issues found. (ran in 294.1s)

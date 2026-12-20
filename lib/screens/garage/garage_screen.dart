@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 
 import '../../models/vehicle.dart';
 
@@ -16,26 +16,32 @@ class _GarageScreenState extends State<GarageScreen> {
     const Vehicle(
       id: '1',
       name: 'Nova E-Bike',
+      brand: 'Nova',
       model: 'Urban Commuter 500W',
       batteryLevel: 82,
       rangeKm: 45,
       status: VehicleStatus.ready,
+      type: 'Electric Bike',
     ),
     const Vehicle(
       id: '2',
       name: 'Volt Scooter',
+      brand: 'Volt',
       model: 'Foldable City 350W',
       batteryLevel: 38,
       rangeKm: 22,
       status: VehicleStatus.charging,
+      type: 'Electric Scooter',
     ),
     const Vehicle(
       id: '3',
       name: 'Trail Rider',
+      brand: 'Trail',
       model: 'All-Terrain 750W',
       batteryLevel: 61,
       rangeKm: 58,
       status: VehicleStatus.maintenance,
+      type: 'Electric Bike',
     ),
   ];
 
@@ -47,7 +53,7 @@ class _GarageScreenState extends State<GarageScreen> {
     return _vehicles
         .where(
           (vehicle) =>
-              vehicle.name.toLowerCase().contains(query) ||
+              vehicle.displayName.toLowerCase().contains(query) ||
               vehicle.model.toLowerCase().contains(query),
         )
         .toList();
@@ -145,7 +151,7 @@ class _GarageScreenState extends State<GarageScreen> {
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
       itemCount: vehicles.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      separatorBuilder: (_, index) => const SizedBox(height: 12),
       itemBuilder: (context, index) {
         final vehicle = vehicles[index];
         return _VehicleCard(
@@ -165,25 +171,26 @@ class _GarageScreenState extends State<GarageScreen> {
     if (vehicle == null || !mounted) return;
     setState(() => _vehicles.add(vehicle));
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${vehicle.name} added to the garage')),
+      SnackBar(content: Text('${vehicle.displayName} added to the garage')),
     );
   }
 
   Future<void> _showVehicleDetails(Vehicle vehicle) async {
     if (!mounted) return;
+    final status = vehicle.status ?? VehicleStatus.ready;
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(vehicle.name),
+        title: Text(vehicle.displayName),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(vehicle.model),
             const SizedBox(height: 16),
-            _DetailRow(icon: Icons.battery_std, label: 'Battery', value: '${vehicle.batteryLevel}%'),
-            _DetailRow(icon: Icons.speed, label: 'Estimated range', value: '${vehicle.rangeKm} km'),
-            _DetailRow(icon: vehicle.status.icon, label: 'Status', value: vehicle.status.label),
+            _DetailRow(icon: Icons.battery_std, label: 'Battery', value: '${vehicle.batteryPercent}%'),
+            _DetailRow(icon: Icons.speed, label: 'Estimated range', value: '${vehicle.estimatedRangeKm} km'),
+            _DetailRow(icon: status.icon, label: 'Status', value: status.label),
           ],
         ),
         actions: <Widget>[
@@ -206,7 +213,7 @@ class _GarageScreenState extends State<GarageScreen> {
     setState(() => _vehicles.removeAt(index));
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${vehicle.name} removed'),
+        content: Text('${vehicle.displayName} removed'),
         action: SnackBarAction(
           label: 'Undo',
           onPressed: () => setState(() => _vehicles.insert(index, vehicle)),
@@ -274,12 +281,13 @@ class _VehicleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final status = vehicle.status ?? VehicleStatus.ready;
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         onTap: onTap,
-        leading: CircleAvatar(backgroundColor: vehicle.status.color, child: Icon(vehicle.status.icon, color: Colors.white)),
-        title: Text(vehicle.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        leading: CircleAvatar(backgroundColor: status.color, child: Icon(status.icon, color: Colors.white)),
+        title: Text(vehicle.displayName, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -290,15 +298,15 @@ class _VehicleCard extends StatelessWidget {
               spacing: 8,
               runSpacing: 4,
               children: <Widget>[
-                _InfoTag(icon: Icons.battery_std, label: '${vehicle.batteryLevel}%'),
-                _InfoTag(icon: Icons.speed, label: '${vehicle.rangeKm} km'),
-                _StatusTag(status: vehicle.status),
+                _InfoTag(icon: Icons.battery_std, label: '${vehicle.batteryPercent}%'),
+                _InfoTag(icon: Icons.speed, label: '${vehicle.estimatedRangeKm} km'),
+                _StatusTag(status: status),
               ],
             ),
             const SizedBox(height: 4),
           ],
         ),
-        trailing: IconButton(icon: const Icon(Icons.delete_outline), tooltip: 'Remove ${vehicle.name}', onPressed: onDelete),
+        trailing: IconButton(icon: const Icon(Icons.delete_outline), tooltip: 'Remove ${vehicle.displayName}', onPressed: onDelete),
         isThreeLine: true,
       ),
     );
@@ -435,10 +443,12 @@ class _AddVehicleDialogState extends State<_AddVehicleDialog> {
     Navigator.of(context).pop<Vehicle>(Vehicle(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       name: _nameController.text.trim(),
+      brand: _nameController.text.trim(),
       model: _modelController.text.trim(),
       batteryLevel: int.parse(_batteryController.text.trim()),
       rangeKm: int.parse(_rangeController.text.trim()),
       status: _status,
+      type: 'Electric Bike',
     ));
   }
 }
