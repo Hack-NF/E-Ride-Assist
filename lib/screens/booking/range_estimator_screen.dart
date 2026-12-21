@@ -54,10 +54,10 @@ class _RangeEstimatorScreenState extends State<RangeEstimatorScreen> {
     String method = '';
     if (consumption != null && consumption > 0) {
       estimatedKm = (remainingKwh * 1000) / consumption;
-      method = 'Based on battery capacity ( kWh) and consumption (${consumption.toStringAsFixed(0)} Wh/km).';
+      method = 'Based on battery capacity (${capacity.toStringAsFixed(2)} kWh) and consumption (${consumption.toStringAsFixed(0)} Wh/km).';
     } else if (maxRange != null && maxRange > 0) {
       estimatedKm = maxRange * (_percent / 100.0);
-      method = 'Based on your vehicle\'s max range (${maxRange} km) and current battery %.';
+      method = 'Based on your vehicle\'s max range ($maxRange km) and current battery %.';
     } else {
       method = 'Not enough vehicle data. Add energy consumption (Wh/km) or max range to calculate an estimate.';
     }
